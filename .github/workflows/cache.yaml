@@ -109,18 +109,48 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Setup JFrog 2.138.1
-        uses: jfrog/setup-jfrog-cli@v5
-        with:
-          version: 2.138.1
-      - name: Setup JFrog 2.137.0
-        uses: jfrog/setup-jfrog-cli@v5
-        with:
-          version: 2.137.0
-      - name: Setup JFrog 2.91.0
-        uses: jfrog/setup-jfrog-cli@v5
-        with:
-          version: 2.91.0
+      # - name: Setup JFrog 2.138.1
+      #   uses: jfrog/setup-jfrog-cli@v5
+      #   with:
+      #     version: 2.138.1
+      # - name: Setup JFrog 2.137.0
+      #   uses: jfrog/setup-jfrog-cli@v5
+      #   with:
+      #     version: 2.137.0
+      # - name: Setup JFrog 2.91.0
+      #   uses: jfrog/setup-jfrog-cli@v5
+      #   with:
+      #     version: 2.91.0
+      - name: Cache JFrog CLI 2.138.1 from npm
+        run: |
+          VERSION="2.138.1"
+          npm install --prefix /tmp/jf-cli "jfrog-cli-v2-jf@${VERSION}"
+          mkdir -p "$RUNNER_TOOL_CACHE/jf/$VERSION/x64" "$RUNNER_TOOL_CACHE/jfrog/$VERSION/x64"
+          cp /tmp/jf-cli/node_modules/jfrog-cli-v2-jf/bin/jf "$RUNNER_TOOL_CACHE/jf/$VERSION/x64/jf"
+          chmod +x "$RUNNER_TOOL_CACHE/jf/$VERSION/x64/jf"
+          cp "$RUNNER_TOOL_CACHE/jf/$VERSION/x64/jf" "$RUNNER_TOOL_CACHE/jfrog/$VERSION/x64/jfrog"
+          touch "$RUNNER_TOOL_CACHE/jf/$VERSION/x64.complete" "$RUNNER_TOOL_CACHE/jfrog/$VERSION/x64.complete"
+
+      - name: Cache JFrog CLI 2.137.0 from npm
+        run: |
+          VERSION="2.137.0"
+          npm install --prefix /tmp/jf-cli "jfrog-cli-v2-jf@${VERSION}"
+          mkdir -p "$RUNNER_TOOL_CACHE/jf/$VERSION/x64" "$RUNNER_TOOL_CACHE/jfrog/$VERSION/x64"
+          cp /tmp/jf-cli/node_modules/jfrog-cli-v2-jf/bin/jf "$RUNNER_TOOL_CACHE/jf/$VERSION/x64/jf"
+          chmod +x "$RUNNER_TOOL_CACHE/jf/$VERSION/x64/jf"
+          cp "$RUNNER_TOOL_CACHE/jf/$VERSION/x64/jf" "$RUNNER_TOOL_CACHE/jfrog/$VERSION/x64/jfrog"
+          touch "$RUNNER_TOOL_CACHE/jf/$VERSION/x64.complete" "$RUNNER_TOOL_CACHE/jfrog/$VERSION/x64.complete"
+
+      - name: Cache JFrog CLI 2.91.0 from npm
+        run: |
+          VERSION="2.91.0"
+          npm install --prefix /tmp/jf-cli "jfrog-cli-v2-jf@${VERSION}"
+          mkdir -p "$RUNNER_TOOL_CACHE/jf/$VERSION/x64" "$RUNNER_TOOL_CACHE/jfrog/$VERSION/x64"
+          cp /tmp/jf-cli/node_modules/jfrog-cli-v2-jf/bin/jf "$RUNNER_TOOL_CACHE/jf/$VERSION/x64/jf"
+          chmod +x "$RUNNER_TOOL_CACHE/jf/$VERSION/x64/jf"
+          cp "$RUNNER_TOOL_CACHE/jf/$VERSION/x64/jf" "$RUNNER_TOOL_CACHE/jfrog/$VERSION/x64/jfrog"
+          touch "$RUNNER_TOOL_CACHE/jf/$VERSION/x64.complete" "$RUNNER_TOOL_CACHE/jfrog/$VERSION/x64.complete"
+          
       # - name: Setup Go 1.18
       #   uses: actions/setup-go@v4
       #   with:
